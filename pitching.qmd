@@ -150,6 +150,35 @@ ggplotly(heat_zone3)
 
 ```
 
+```{r}
+
+# sinker
+
+sinker_total <- season_total |>
+  filter(pitch_abbr == "SI")
+
+heat_zone4 <- ggplot(sinker_total, aes(x = plate_x, y = plate_z)) +
+  stat_density_2d(
+    aes(fill = after_stat(nlevel)),
+    geom = "polygon",
+    contour = TRUE,
+    bins = 15
+  ) +
+  scale_fill_viridis_c(option = "inferno", name = "Density") +
+  annotate(
+    "rect",
+    xmin = -0.83, xmax = 0.83,
+    ymin = 1.5, ymax = 3.5,
+    fill = NA,
+    color = "white",
+    linewidth = 1
+  ) +
+  coord_fixed(xlim = c(-2.5, 2.5), ylim = c(0, 5))
+
+ggplotly(heat_zone4)
+
+```
+
 # Plots
 
 ## Row 1
