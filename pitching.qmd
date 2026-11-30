@@ -44,6 +44,20 @@ ggplotly(velo_range)
 
 ```{r}
 
+data <- total_pitching |> 
+  filter(events != "no_field_event")
+
+data <- data |>  
+  filter(!pitch_name %in% c("Pitch Out", "Other"))
+
+ggplot(data, aes(factor(events), fill = factor(pitch_name))) +
+  geom_bar() +
+  theme(axis.text.x = element_text(angle = 45, hjust = 1))
+```
+
+## Row 2
+
+```{r}
 heat_zone <- ggplot(season_total, aes(x = plate_x, y = plate_z)) +
   stat_density_2d(
     aes(fill = after_stat(nlevel)),
@@ -63,11 +77,5 @@ heat_zone <- ggplot(season_total, aes(x = plate_x, y = plate_z)) +
   coord_fixed(xlim = c(-2.5, 2.5), ylim = c(0, 5))
 
 ggplotly(heat_zone)
-```
-
-## Row 2
-
-```{r}
-
 
 ```
