@@ -29,35 +29,14 @@ season_total <- total_pitching |>
   filter(release_speed > 70)
 ```
 
-# Plots
+# Heatmapping
 
 ## Row 1
 
 ```{r}
 
-velo_range <- ggplot(season_total, aes(description, release_speed)) +
-  geom_boxplot() +
-  theme(axis.text.x = element_text(angle = 45, hjust = 1))
+# All pitches
 
-ggplotly(velo_range)
-```
-
-```{r}
-
-data <- total_pitching |> 
-  filter(events != "no_field_event")
-
-data <- data |>  
-  filter(!pitch_name %in% c("Pitch Out", "Other"))
-
-ggplot(data, aes(factor(events), fill = factor(pitch_name))) +
-  geom_bar() +
-  theme(axis.text.x = element_text(angle = 45, hjust = 1))
-```
-
-## Row 2
-
-```{r}
 heat_zone <- ggplot(season_total, aes(x = plate_x, y = plate_z)) +
   stat_density_2d(
     aes(fill = after_stat(nlevel)),
@@ -78,4 +57,121 @@ heat_zone <- ggplot(season_total, aes(x = plate_x, y = plate_z)) +
 
 ggplotly(heat_zone)
 
+```
+
+```{r}
+
+# fastball
+
+fastball_total <- season_total |>
+  filter(pitch_abbr == "FF")
+
+heat_zone1 <- ggplot(fastball_total, aes(x = plate_x, y = plate_z)) +
+  stat_density_2d(
+    aes(fill = after_stat(nlevel)),
+    geom = "polygon",
+    contour = TRUE,
+    bins = 15
+  ) +
+  scale_fill_viridis_c(option = "inferno", name = "Density") +
+  annotate(
+    "rect",
+    xmin = -0.83, xmax = 0.83,
+    ymin = 1.5, ymax = 3.5,
+    fill = NA,
+    color = "white",
+    linewidth = 1
+  ) +
+  coord_fixed(xlim = c(-2.5, 2.5), ylim = c(0, 5))
+
+ggplotly(heat_zone1)
+
+```
+
+## Row 2
+
+```{r}
+# changeup
+
+changeup_total <- season_total |>
+  filter(pitch_abbr == "CH")
+
+heat_zone2 <- ggplot(changeup_total, aes(x = plate_x, y = plate_z)) +
+  stat_density_2d(
+    aes(fill = after_stat(nlevel)),
+    geom = "polygon",
+    contour = TRUE,
+    bins = 15
+  ) +
+  scale_fill_viridis_c(option = "inferno", name = "Density") +
+  annotate(
+    "rect",
+    xmin = -0.83, xmax = 0.83,
+    ymin = 1.5, ymax = 3.5,
+    fill = NA,
+    color = "white",
+    linewidth = 1
+  ) +
+  coord_fixed(xlim = c(-2.5, 2.5), ylim = c(0, 5))
+
+ggplotly(heat_zone2)
+
+
+
+```
+
+```{r}
+
+# slider
+
+slider_total <- season_total |>
+  filter(pitch_abbr == "SL")
+
+heat_zone3 <- ggplot(slider_total, aes(x = plate_x, y = plate_z)) +
+  stat_density_2d(
+    aes(fill = after_stat(nlevel)),
+    geom = "polygon",
+    contour = TRUE,
+    bins = 15
+  ) +
+  scale_fill_viridis_c(option = "inferno", name = "Density") +
+  annotate(
+    "rect",
+    xmin = -0.83, xmax = 0.83,
+    ymin = 1.5, ymax = 3.5,
+    fill = NA,
+    color = "white",
+    linewidth = 1
+  ) +
+  coord_fixed(xlim = c(-2.5, 2.5), ylim = c(0, 5))
+
+ggplotly(heat_zone3)
+
+
+```
+
+# Plots
+
+## Row 1
+
+```{r}
+
+velo_range <- ggplot(season_total, aes(description, release_speed)) +
+  geom_boxplot() +
+  theme(axis.text.x = element_text(angle = 45, hjust = 1))
+
+ggplotly(velo_range)
+```
+
+```{r}
+
+data <- season_total |> 
+  filter(events != "no_field_event")
+
+data <- data |>  
+  filter(!pitch_name %in% c("Pitch Out", "Other"))
+
+ggplot(data, aes(factor(events), fill = factor(pitch_name))) +
+  geom_bar() +
+  theme(axis.text.x = element_text(angle = 45, hjust = 1))
 ```
