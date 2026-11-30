@@ -53,7 +53,8 @@ heat_zone <- ggplot(season_total, aes(x = plate_x, y = plate_z)) +
     color = "white",
     linewidth = 1
   ) +
-  coord_fixed(xlim = c(-2.5, 2.5), ylim = c(0, 5))
+  coord_fixed(xlim = c(-2.5, 2.5), ylim = c(0, 5)) +
+  labs(title = "All Pitch Locations")
 
 ggplotly(heat_zone)
 
@@ -82,7 +83,8 @@ heat_zone1 <- ggplot(fastball_total, aes(x = plate_x, y = plate_z)) +
     color = "white",
     linewidth = 1
   ) +
-  coord_fixed(xlim = c(-2.5, 2.5), ylim = c(0, 5))
+  coord_fixed(xlim = c(-2.5, 2.5), ylim = c(0, 5)) +
+  labs(title = "Fastball Locations")
 
 ggplotly(heat_zone1)
 
@@ -112,7 +114,8 @@ heat_zone2 <- ggplot(changeup_total, aes(x = plate_x, y = plate_z)) +
     color = "white",
     linewidth = 1
   ) +
-  coord_fixed(xlim = c(-2.5, 2.5), ylim = c(0, 5))
+  coord_fixed(xlim = c(-2.5, 2.5), ylim = c(0, 5)) +
+  labs(title = "Changeup Locations")
 
 ggplotly(heat_zone2)
 
@@ -143,7 +146,8 @@ heat_zone3 <- ggplot(slider_total, aes(x = plate_x, y = plate_z)) +
     color = "white",
     linewidth = 1
   ) +
-  coord_fixed(xlim = c(-2.5, 2.5), ylim = c(0, 5))
+  coord_fixed(xlim = c(-2.5, 2.5), ylim = c(0, 5)) +
+  labs(title = "Slider Locations")
 
 ggplotly(heat_zone3)
 
@@ -173,15 +177,14 @@ heat_zone4 <- ggplot(sinker_total, aes(x = plate_x, y = plate_z)) +
     color = "white",
     linewidth = 1
   ) +
-  coord_fixed(xlim = c(-2.5, 2.5), ylim = c(0, 5))
+  coord_fixed(xlim = c(-2.5, 2.5), ylim = c(0, 5)) +
+  labs(title = "Sinker Locations")
 
 ggplotly(heat_zone4)
 
 ```
 
-# Plots
-
-## Row 1
+# Release Velocity Ranges
 
 ```{r}
 
@@ -191,6 +194,8 @@ velo_range <- ggplot(season_total, aes(description, release_speed)) +
 
 ggplotly(velo_range)
 ```
+
+# Outcome Pitch Types
 
 ```{r}
 
