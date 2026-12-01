@@ -1,6 +1,5 @@
 ---
-title: "pitching"
-author: "Daniel Hoinowski"
+title: "Pitching Data Analysis"
 date: "11/21/2026"
 format: 
   dashboard:
@@ -29,7 +28,15 @@ season_total <- total_pitching |>
   filter(release_speed > 70)
 ```
 
+# About
+
+This dataset is an analysis of a dataset containing every pitch thrown in the 2026 regular season, from April 2026 to September 2026. It does not include any data from the preseason or postseason. Here, I will be analyzing where in the zone are more likely to throw their pitches, whether faster release speeds correlate to certain outcomes of an at-bat, and which pitch types lead to certain outcomes of an at-bat.
+
+The dataset analyzed can be found here: <https://www.kaggle.com/datasets/brendanmcguinness/every-mlb-pitch-2026>
+
 # Heatmapping
+
+These are heatmaps of the location of each pitch type, from the catcher's perspective, or from behind home plate and facing the pitcher. The four most common types of pitches in the MLB are the 4-seam fastball, changeup, slider, and sinker.
 
 ## Row 1
 
@@ -190,7 +197,9 @@ ggplotly(heat_zone4)
 
 velo_range <- ggplot(season_total, aes(description, release_speed)) +
   geom_boxplot() +
-  theme(axis.text.x = element_text(angle = 45, hjust = 1))
+  theme(axis.text.x = element_text(angle = 45, hjust = 1)) +
+  labs(x = "Outcome of Pitch",
+       y = "Release Speed (MPH)")
 
 ggplotly(velo_range)
 ```
@@ -207,5 +216,8 @@ data <- data |>
 
 ggplot(data, aes(factor(events), fill = factor(pitch_name))) +
   geom_bar() +
-  theme(axis.text.x = element_text(angle = 45, hjust = 1))
+  theme(axis.text.x = element_text(angle = 45, hjust = 1)) +
+  labs(x = "Outcome of Pitch",
+       y = "Count",
+       fill = "Pitch Type")
 ```
