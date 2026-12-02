@@ -13,4 +13,4 @@ format:
 
 - [Palmer Penguin Dashboard](http://dhoinowski3.github.io/dashboards/penguins.html): A dashboard concerning certain patterns and characteristics regarding penguins living in the Palmer Archipelago. Comes from the `palmerpenguins` package.
 
-- [Final Project Dashboard](https://dhoinowski3.github.io/dashboards/pitching.html):
+- [Final Project Dashboard](https://dhoinowski3.github.io/dashboards/pitching.html): Final project for CS-201 Fall 2026 (Programming in R). An analysis of every pitch thrown in the 2026 MLB regular season.
