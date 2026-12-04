@@ -193,6 +193,8 @@ ggplotly(heat_zone4)
 
 # Release Velocity Ranges
 
+This boxplot shows the range of release speeds for pitches that resulted in these outcomes. It is to show the relationship between the velocity of the pitch and the outcomes that occurred.
+
 ```{r}
 
 velo_range <- ggplot(season_total, aes(description, release_speed)) +
@@ -206,6 +208,8 @@ ggplotly(velo_range)
 
 # Outcome Pitch Types
 
+This bar graph shows what the composition of pitch types different at-bat outcomes, in order to show a correlation between the pitch type and the outcome of the at bat.
+
 ```{r}
 
 data <- season_total |> 
@@ -217,7 +221,7 @@ data <- data |>
 ggplot(data, aes(factor(events), fill = factor(pitch_name))) +
   geom_bar() +
   theme(axis.text.x = element_text(angle = 45, hjust = 1)) +
-  labs(x = "Outcome of Pitch",
+  labs(x = "Outcome of At-Bat",
        y = "Count",
        fill = "Pitch Type")
 ```
