@@ -32,6 +32,8 @@ season_total <- total_pitching |>
 
 This dataset is an analysis of a dataset containing every pitch thrown in the 2026 regular season, from April 2026 to September 2026. It does not include any data from the preseason or postseason. Here, I will be analyzing where in the zone are more likely to throw their pitches, whether faster release speeds correlate to certain outcomes of an at-bat, and which pitch types lead to certain outcomes of an at-bat.
 
+A final note, when evaluating this dataset, I removed any pitches that were under 70 mph release velocity, as they were most likely thrown by position players forced to pitch after the team's bullpen staff ran short.
+
 The dataset analyzed can be found here: <https://www.kaggle.com/datasets/brendanmcguinness/every-mlb-pitch-2026>
 
 # Heatmapping
@@ -218,10 +220,12 @@ data <- season_total |>
 data <- data |>  
   filter(!pitch_name %in% c("Pitch Out", "Other"))
 
-ggplot(data, aes(factor(events), fill = factor(pitch_name))) +
+outcome_pitch <- ggplot(data, aes(factor(events), fill = factor(pitch_name))) +
   geom_bar() +
   theme(axis.text.x = element_text(angle = 45, hjust = 1)) +
   labs(x = "Outcome of At-Bat",
        y = "Count",
        fill = "Pitch Type")
+
+ggplotly(outcome_pitch)
 ```
