@@ -204,7 +204,23 @@ velo_range <- ggplot(season_total, aes(description, release_speed)) +
   theme(axis.text.x = element_text(angle = 45, hjust = 1)) +
   labs(title = "Release Velocity Ranges",
        x = "Outcome of Pitch",
-       y = "Release Speed (MPH)")
+       y = "Release Speed (MPH)") +
+  scale_x_discrete(labels = c(
+    "ball" = "Ball",
+    "blocked_ball" = "Blocked Ball",
+    "bunt_foul_tip" = "Bunt Foul Tip",
+    "called_strike" = "Called Strike",
+    "foul" = "Foul",
+    "foul_bunt" = "Foul Bunt",
+    "foul_tip" = "Foul Tip",
+    "hit_by_pitch" = "Hit By Pitch",
+    "hit_into_play" = "Hit Into Play",
+    "missed_bunt" = "Missed Bunt",
+    "pitchout" = "Pitchout",
+    "swinging_pitchout" = "Swinging Pitchout",
+    "swinging_strike" = "Swinging Strike",
+    "swinging_strike_blocked" = "Swinging Strike Blocked"
+  ))
 
 ggplotly(velo_range)
 ```
@@ -222,12 +238,34 @@ data <- data |>
   filter(!pitch_name %in% c("Pitch Out", "Other"))
 
 outcome_pitch <- ggplot(data, aes(factor(events), fill = factor(pitch_name))) +
-  geom_bar() +
+  geom_bar(position = "fill") +
   theme(axis.text.x = element_text(angle = 45, hjust = 1)) +
   labs(title = "Outcome Pitch Types",
        x = "Outcome of At-Bat",
        y = "Count",
-       fill = "Pitch Type")
+       fill = "Pitch Type") +
+  scale_x_discrete(labels = c(
+    "catcher_interf" = "Catcher Interference",
+    "double" = "Double",
+    "double_play" = "Double Play",
+    "field_error" = "Field Error",
+    "field_out" = "Field Out",
+    "fielders_choice_out" = "Fielder's Choice (Out)",
+    "force_out" = "Force Out",
+    "hit_by_pitch" = "Hit By Pitch",
+    "home_run" = "Home Run",
+    "sac_bunt" = "Sacrifice Bunt",
+    "sac_fly" = "Sacrifice Flyout",
+    "sac_fly_double_play" = "Sacrifice Flyout Double Play",
+    "single" = "Single",
+    "strikeout" = "Strikeout",
+    "strikeout_double_play" = "Strikeout Double Play",
+    "triple" = "Triple",
+    "triple_play" = "Triple Play",
+    "sac_fly" = "Sacrifice Flyout",
+    "truncated_pa" = "Truncated Plate Appearance",
+    "walk" = "Walk"
+  ))
 
 ggplotly(outcome_pitch)
 ```
