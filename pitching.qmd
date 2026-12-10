@@ -11,7 +11,7 @@ library(tidyverse)
 library(plotly)
 library(dplyr)
 
-march_pitching <- read_csv("pitchingdata/may_2026_pitches.csv")
+march_pitching <- read_csv("pitchingdata/march_2026_pitches.csv")
 april_pitching <- read_csv("pitchingdata/april_2026_pitches.csv")
 may_pitching <- read_csv("pitchingdata/may_2026_pitches.csv")
 june_pitching <- read_csv("pitchingdata/june_2026_pitches.csv")
@@ -202,7 +202,8 @@ This boxplot shows the range of release speeds for pitches that resulted in thes
 velo_range <- ggplot(season_total, aes(description, release_speed)) +
   geom_boxplot() +
   theme(axis.text.x = element_text(angle = 45, hjust = 1)) +
-  labs(x = "Outcome of Pitch",
+  labs(title = "Release Velocity Ranges",
+       x = "Outcome of Pitch",
        y = "Release Speed (MPH)")
 
 ggplotly(velo_range)
@@ -223,7 +224,8 @@ data <- data |>
 outcome_pitch <- ggplot(data, aes(factor(events), fill = factor(pitch_name))) +
   geom_bar() +
   theme(axis.text.x = element_text(angle = 45, hjust = 1)) +
-  labs(x = "Outcome of At-Bat",
+  labs(title = "Outcome Pitch Types",
+       x = "Outcome of At-Bat",
        y = "Count",
        fill = "Pitch Type")
 
